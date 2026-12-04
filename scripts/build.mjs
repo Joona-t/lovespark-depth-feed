@@ -99,6 +99,8 @@ const TRUSTED = {
   "Artem Kirsanov": ["Biology"], "Crash Course": [], "Kurzgesagt – In a Nutshell": [], "Ninja Nerd": ["Biology"],
   "Fall of Civilizations": ["History"], "Historia Civilis": ["History"], "toldinstone": ["History"], "Extra History": ["History"],
   "Julia Turc": ["AI", "LLMs"], "CS50": ["Computer Science"], "MIT OpenCourseWare": [], "Alexander Amini": ["AI"],
+  "YaleCourses": [], "UCI Media": [], "Stanford": [], "Chemistry World": ["Chemistry"], "Tiny Matters": ["Chemistry", "Biology"],
+  "Drug Science": ["Biology"],
 };
 // Full university courses (official playlists), listed with yt-dlp at build time. They're hand-picked, so they skip
 // MIN_YEAR: a 2005 linear algebra course is still current.
@@ -122,6 +124,18 @@ const COURSES = [
   { id: "PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi", name: "MIT OpenCourseWare", course: "MIT 6.034 Artificial Intelligence", tags: ["AI", "Computer Science"] },
   { id: "PLUl4u3cNGP61-9PEhRognw5vryrSEVLPr", name: "MIT OpenCourseWare", course: "MIT 8.04 Quantum Physics", tags: ["Physics"] },
   { id: "PLP8iPy9hna6Q2Kr16aWPOKE0dz9OnsnIJ", name: "The Julia Programming Language", course: "MIT 18.S191 Computational Thinking", tags: ["Math", "Computer Science"] },
+  // Chemistry, biology and neuroscience
+  { id: "PLUl4u3cNGP63LOmB3_O0xbgZVZibxj4rb", name: "MIT OpenCourseWare", course: "MIT 5.111 Principles of Chemical Science", tags: ["Chemistry"] },
+  { id: "PLUl4u3cNGP61zrSMpm1lCZoLXrQ2YmgON", name: "MIT OpenCourseWare", course: "MIT 5.07SC Biological Chemistry I", tags: ["Chemistry", "Biology"] },
+  { id: "PLB208D0FA80AD438F", name: "MIT OpenCourseWare", course: "MIT Digital Lab Techniques Manual", tags: ["Chemistry"] },
+  { id: "PLUl4u3cNGP63LmSVIVzy584-ZbjbJ-Y63", name: "MIT OpenCourseWare", course: "MIT 7.016 Introductory Biology", tags: ["Biology"] },
+  { id: "PLUl4u3cNGP60IKRN_pFptIBxeiMc0MCJP", name: "MIT OpenCourseWare", course: "MIT 9.13 The Human Brain", tags: ["Biology"] },
+  { id: "PL3F629F73640F831D", name: "YaleCourses", course: "Yale CHEM 125a Freshman Organic Chemistry I", tags: ["Chemistry"] },
+  { id: "PLB572BA3ED0F700F1", name: "YaleCourses", course: "Yale CHEM 125b Freshman Organic Chemistry II", tags: ["Chemistry"] },
+  { id: "PL6539BAED55972D64", name: "UCI Media", course: "UC Irvine Chem 51A Organic Chemistry", tags: ["Chemistry"] },
+  { id: "PL848F2368C90DDC3D", name: "Stanford", course: "Stanford Human Behavioral Biology (Sapolsky)", tags: ["Biology"] },
+  // A podcast series, not a course: `unit` changes the card label from "lecture 3" to "episode 3".
+  { id: "PLOBSt4XMk5LVhy-Q56RpanlsMjLWN4bQ7", name: "Chemistry World", course: "Chemistry in its Element podcast", unit: "episode", tags: ["Chemistry"] },
 ];
 // Channels Joona follows by name. Not ranked by HN: their latest uploads come from YouTube's public RSS feed
 // (no key), they skip the drama filter (his explicit pick) and show under the Following chip.
@@ -138,6 +152,10 @@ const FOLLOW = [
   { id: "UCv_vLHiWVBh_FR9vbeuiY-A", name: "Historia Civilis", tags: ["History"], lang: true, label: "History channel" },
   { id: "UCqBiWcuTF8IaLH7wBqnihsQ", name: "toldinstone", tags: ["History"], lang: true, label: "History channel" },
   { id: "UCCODtTcd5M1JavPCOr_Uydg", name: "Extra History", tags: ["History"], lang: true, label: "History channel" },
+  // Chemistry and pharmacology: latest uploads, under their topic chip only.
+  { id: "UCtESv1e7ntJaLJYKIO1FoYw", name: "Periodic Videos", tags: ["Chemistry"], lang: true, label: "Chemistry channel" },
+  { id: "UCpkfY3RYjumdN2ZJE3B-6LQ", name: "Tiny Matters", tags: ["Chemistry", "Biology"], lang: true, label: "Chemistry channel" },
+  { id: "UCvvaTnrvOGihdlCy-yxpBiQ", name: "Drug Science", tags: ["Biology"], lang: true, label: "Biology channel" },
   // Language learning: latest uploads, tagged by language only (not under Following).
   { id: "UCBSyd8tXJoEJKIXfrwkPdbA", name: "Japanese Ammo with Misa", tags: ["Japanese"], lang: true },
   { id: "UCH88l3_ltyJm67gAFzDFNRw", name: "Nihongo con Teppei", tags: ["Japanese"], lang: true },
@@ -230,7 +248,7 @@ for (const c of COURSES) {
     if (!/^[\w-]{11}$/.test(id) || /^\[(private|deleted)/i.test(title)) return;
     const prev = out.find((x) => x.id === id);
     if (prev) { prev.course = c.course; return; }
-    out.push({ id, title, ch: c.name, course: c.course, part: i + 1, tags: c.tags, learn: true, s: median });
+    out.push({ id, title, ch: c.name, course: c.course, part: i + 1, unit: c.unit, tags: c.tags, learn: true, s: median });
     have.add(id); n++;
   });
   console.log(`course ${c.course}: ${n} videos`);
