@@ -1,6 +1,6 @@
 # Pick up where you left off
 
-Last session: 2026-11-04, on the Mac (0.3.0). Current state: a signal-only feed of 2,949 videos across AI, LLMs, Math, Physics, Chemistry, Biology and Robotics, plus a Following chip (Moonshots, Julia Turc, Theo via RSS), with no news or drama. Learning videos rank higher. Holo Mochi is the default theme.
+Last session: 2026-12-04, on the Mac (0.8.0). Current state: a signal-only feed of 1,428 videos across AI, LLMs, Math, Physics, Chemistry, Biology, Computer Science, Robotics and History, with official university course playlists, a Following chip, History, chemistry and language channels via RSS, and no news or drama. Learning videos rank higher. Holo Mochi is the default theme.
 
 ## On the Mac
 
